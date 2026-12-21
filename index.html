@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E6B5C">
+  <meta name="description" content="Passo a Passo: aprende italiano en pareja, desde A1 hacia B2. Funciona sin conexión.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Passo a Passo">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Passo a Passo — Italiano en pareja</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.addEventListener('error', function(e){
+      try {
+        var box = document.getElementById('fatalError');
+        if (!box) { box = document.createElement('div'); box.id='fatalError';
+          box.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#fff3f3;color:#7a1f1f;border:1px solid #f0caca;padding:12px 14px;border-radius:12px;font:14px/1.4 -apple-system,BlinkMacSystemFont,Segoe,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:40vh;overflow:auto;';
+          document.body.appendChild(box);
+        }
+        var msg = (e && e.message) ? e.message : 'Error desconocido';
+        var src = (e && e.filename) ? (' (' + e.filename.split('/').pop() + ':' + e.lineno + ')') : '';
+        box.textContent = 'La app tuvo un problema al cargar. Prueba recargar la página. ' + msg + src;
+        box.hidden = false;
+      } catch(_){}
+    });
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="app" id="app">
+    <aside class="rail" aria-label="Marca">
+      <div class="rail-brand">
+        <div class="rail-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="16" fill="#1E6B5C"/>
+            <path d="M18 42c4-10 10-16 18-20" stroke="#FBF8F3" stroke-width="3" stroke-linecap="round"/>
+            <path d="M34 18l6 4-6 4z" fill="#F2C9A9"/>
+            <circle cx="22" cy="28" r="4.5" fill="#FBF8F3"/>
+            <circle cx="40" cy="36" r="4.5" fill="#F2C9A9"/>
+            <path d="M16 46h32" stroke="#A8D5CA" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <p class="rail-name">Passo a Passo</p>
+          <p class="rail-tag">Italiano en pareja</p>
+        </div>
+      </div>
+      <p class="rail-quote">«Un poco al giorno.»</p>
+      <div class="rail-foot">
+        <p class="rail-foot-label">Ruta compartida</p>
+        <p class="rail-foot-text">Dos perfiles, un mismo objetivo: hablar italiano en la vida real.</p>
+      </div>
+    </aside>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn back-btn" id="backBtn" aria-label="Volver" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="topbar-title-wrap">
+            <p class="topbar-eyebrow" id="topbarEyebrow">Passo a Passo</p>
+            <h1 class="topbar-title" id="topbarTitle">Hoy</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="profile-pill" id="profilePill" aria-label="Cambiar perfil activo" title="Cambiar perfil">
+            <span class="avatar" id="avatarPill" aria-hidden="true">A</span>
+            <span class="profile-pill-name" id="profilePillName">Perfil</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="main" tabindex="-1">
+        <!-- HOME -->
+        <section class="view" id="view-home" data-view="home">
+          <div class="greeting-card">
+            <div class="greeting-copy">
+              <p class="greeting-kicker" id="greetingKicker">Buongiorno</p>
+              <h2 class="greeting-title" id="greetingTitle">Un paso pequeño, juntos.</h2>
+              <p class="greeting-text" id="greetingText">Tu sesión de hoy mezcla repaso, algo nuevo y una práctica para usar italiano entre ustedes.</p>
+            </div>
+            <div class="greeting-illus" aria-hidden="true">
+              <svg viewBox="0 0 180 140" width="180" height="140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 110c20-30 45-48 75-58" stroke="#A8D5CA" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M35 115c18-24 40-40 68-52" stroke="#DCEAE6" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="52" cy="72" r="18" fill="#E7F2EF" stroke="#1E6B5C" stroke-width="2"/>
+                <circle cx="118" cy="52" r="18" fill="#FBF1EC" stroke="#C65D3E" stroke-width="2"/>
+                <path d="M52 66v-2m0 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-6 0-10 3-10 7v1h20v-1c0-4-4-7-10-7z" stroke="#1E6B5C" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M118 46v-2m0 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-6 0-10 3-10 7v1h20v-1c0-4-4-7-10-7z" stroke="#C65D3E" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M70 68c10 6 22 6 32 0" stroke="#556266" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 4"/>
+                <path d="M92 100l8-18 8 18" stroke="#1E6B5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M100 82v36" stroke="#1E6B5C" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M86 118h28" stroke="#C65D3E" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="136" y="100" font-family="Georgia,serif" font-size="13" fill="#8A7A6A">ciao!</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="stats-row" aria-label="Resumen">
+            <div class="stat-card">
+              <p class="stat-label">Racha personal</p>
+              <p class="stat-value"><span id="statStreak">0</span> <span class="stat-unit">días</span></p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Meta de pareja</p>
+              <p class="stat-value"><span id="statCoupleGoal">0</span><span class="stat-unit">/4 h</span></p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Repasos pendientes</p>
+              <p class="stat-value"><span id="statDue">0</span></p>
+            </div>
+          </div>
+
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">Sesión de hoy</p>
+                <h2 class="section-title">Sigue tu ruta</h2>
+              </div>
+            </div>
+
+            <div class="action-card primary-action" id="continueCard">
+              <div class="action-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div class="action-card-body">
+                <p class="action-card-kicker" id="continueKicker">Siguiente paso</p>
+                <h3 class="action-card-title" id="continueTitle">Unidad A1-0: Arrivo</h3>
+                <p class="action-card-text" id="continueText">Sonidos, saludos y frases para sobrevivir desde el primer día.</p>
+                <div class="progress-line" aria-label="Progreso de la unidad">
+                  <div class="progress-line-fill" id="continueProgress" style="width:0%"></div>
+                </div>
+                <p class="progress-line-label" id="continueProgressLabel">0% completada</p>
+              </div>
+              <button class="btn btn-primary" id="continueBtn">Empezar</button>
+            </div>
+
+            <div class="action-grid">
+              <button class="action-tile" id="reviewTile">
+                <span class="action-tile-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+                </span>
+                <span class="action-tile-title">Repaso rápido</span>
+                <span class="action-tile-text" id="reviewTileText">Tarjetas pendientes con repetición espaciada.</span>
+              </button>
+              <button class="action-tile" id="coupleTile">
+                <span class="action-tile-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span class="action-tile-title">Actividad en pareja</span>
+                <span class="action-tile-text">Un turno, un role-play o una misión para hoy.</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">Juntos</p>
+                <h2 class="section-title">Progreso de la pareja</h2>
+              </div>
+            </div>
+            <div class="couple-summary" id="coupleSummaryHome"></div>
+          </section>
+
+          <section class="section-block note-block">
+            <p class="note-kicker">Nota honesta</p>
+            <p class="note-text">Esta app te ayuda a practicar y construir hábito. Completar unidades no equivale a certificar un nivel MCER. Para llegar a B2 también necesitarás conversación real y exposición a italiano auténtico.</p>
+          </section>
+        </section>
+
+        <!-- ROUTE -->
+        <section class="view" id="view-route" data-view="route" hidden>
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">Ruta A1–B2</p>
+                <h2 class="section-title">Tu camino</h2>
+                <p class="section-lead">La ruta es compartida. El progreso se guarda por perfil en este dispositivo. La sincronización entre dos celulares está planificada para la Fase 2.</p>
+              </div>
+            </div>
+            <div class="level-filter" id="levelFilter" aria-label="Filtrar por nivel">
+              <button class="chip chip-active" data-level="A1">A1</button>
+              <button class="chip" data-level="A2">A2</button>
+              <button class="chip" data-level="B1">B1</button>
+              <button class="chip" data-level="B2">B2</button>
+            </div>
+            <div class="level-banner" id="levelBanner"></div>
+            <div class="unit-list" id="unitList"></div>
+          </div>
+        </section>
+
+        <!-- COUPLE -->
+        <section class="view" id="view-couple" data-view="couple" hidden>
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">Modo pareja</p>
+                <h2 class="section-title">Practiquen juntos</h2>
+                <p class="section-lead">Cada uno puede estudiar en su celular. Cuando coincidan, usen estas actividades para hablar, corregirse y ganar puntos de pareja.</p>
+              </div>
+            </div>
+            <div class="couple-summary" id="coupleSummaryCouple"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">Actividad de hoy</p>
+                <h2 class="section-title">Elijan una dinámica</h2>
+              </div>
+            </div>
+            <div class="activity-cards">
+              <button class="activity-card" data-couple-activity="turnos">
+                <span class="activity-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg></span>
+                <span class="activity-card-title">Por turnos</span>
+                <span class="activity-card-text">A responde, B responde. Comparan y aprenden del error.</span>
+              </button>
+              <button class="activity-card" data-couple-activity="roleplay">
+                <span class="activity-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="activity-card-title">Role-play</span>
+                <span class="activity-card-text">Una situación real con papeles. Luego intercambian roles.</span>
+              </button>
+              <button class="activity-card" data-couple-activity="lectura">
+                <span class="activity-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+                <span class="activity-card-title">Lectura en voz alta</span>
+                <span class="activity-card-text">Uno lee, el otro escucha y da una corrección amable.</span>
+              </button>
+              <button class="activity-card" data-couple-activity="mision">
+                <span class="activity-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+                <span class="activity-card-title">Misión del día</span>
+                <span class="activity-card-text">Una frase para usar entre ustedes fuera de la app.</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="section-block">
+            <div id="coupleActivityHost" class="couple-activity-host" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="view" id="view-profile" data-view="profile" hidden>
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">Perfil</p>
+                <h2 class="section-title">Tu espacio</h2>
+                <p class="section-lead">Aquí controlas tu perfil, tu ritmo y tus datos. Todo se guarda en este dispositivo.</p>
+              </div>
+            </div>
+
+            <div class="profile-card">
+              <div class="profile-card-top">
+                <span class="avatar avatar-lg" id="profileAvatarBig" aria-hidden="true">A</span>
+                <div>
+                  <p class="profile-card-name" id="profileNameBig">Perfil</p>
+                  <p class="profile-card-sub" id="profileSubBig">Nivel inicial: A1</p>
+                </div>
+              </div>
+              <div class="profile-switcher" id="profileSwitcher"></div>
+              <button class="btn btn-secondary btn-full" id="editProfilesBtn">Editar nombres y niveles</button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">Ajustes</p>
+                <h2 class="section-title">Hazla cómoda</h2>
+              </div>
+            </div>
+            <div class="settings-list">
+              <div class="setting-row">
+                <div>
+                  <p class="setting-label">Tamaño de letra</p>
+                  <p class="setting-hint">Ajusta la lectura en pantalla.</p>
+                </div>
+                <div class="segmented" role="group" aria-label="Tamaño de letra">
+                  <button class="segmented-btn" data-font="small">A</button>
+                  <button class="segmented-btn" data-font="medium">A+</button>
+                  <button class="segmented-btn" data-font="large">A++</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <p class="setting-label">Audio (voz italiana)</p>
+                  <p class="setting-hint">Usa la voz del navegador si está disponible.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleAudio" checked>
+                  <span class="switch-ui" aria-hidden="true"></span>
+                  <span class="sr-only">Activar audio</span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <p class="setting-label">Reconocimiento de voz</p>
+                  <p class="setting-hint">Para practicar habla. Si no está disponible, verás una alternativa.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleSpeech" checked>
+                  <span class="switch-ui" aria-hidden="true"></span>
+                  <span class="sr-only">Activar reconocimiento de voz</span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <p class="setting-label">Meta semanal de pareja</p>
+                  <p class="setting-hint">Horas juntas por semana (aproximado).</p>
+                </div>
+                <div class="stepper">
+                  <button class="icon-btn" id="goalMinus" aria-label="Reducir meta">−</button>
+                  <span class="stepper-value" id="goalValue">4 h</span>
+                  <button class="icon-btn" id="goalPlus" aria-label="Aumentar meta">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">Datos</p>
+                <h2 class="section-title">Respaldo y progreso en pareja</h2>
+                <p class="section-lead">Cada uno usa la app en su propio celular. Para ver el progreso del otro, exporta tu perfil y envíalo por WhatsApp/correo; la otra persona lo importa aquí. La sincronización automática llegará en la Fase 2.</p>
+              </div>
+            </div>
+            <div class="data-actions">
+              <button class="btn btn-secondary" id="exportBtn">Exportar mi perfil</button>
+              <label class="btn btn-secondary file-label">
+                Importar perfil de pareja
+                <input type="file" id="importInput" accept="application/json" hidden>
+              </label>
+            </div>
+            <p class="data-status" id="dataStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="section-block note-block">
+            <p class="note-kicker">Instalar en el celular</p>
+            <p class="note-text" id="installText">Para usarla como app: abre esta página en el navegador (mejor por HTTPS). En <strong>Android (Chrome)</strong>, usa “Instalar app” o el menú de tres puntos y luego “Agregar a pantalla principal”. En <strong>iPhone (Safari)</strong>, toca Compartir y luego “Agregar a pantalla de inicio”. Después de la primera carga funciona sin conexión.</p>
+            <button class="btn btn-secondary btn-full" id="installBtn" hidden style="margin-top:12px;">Instalar en este dispositivo</button>
+            <p class="note-text small" style="margin-top:10px;">Si la abriste como archivo local (file://), la instalación/offline puede no activarse. Publícala gratis en GitHub Pages o Cloudflare Pages.</p>
+          </div>
+
+          <div class="section-block note-block">
+            <p class="note-kicker">Sobre esta versión</p>
+            <p class="note-text">Fase 1 (A1 + A2 + B1 completos): núcleo funcional con ruta, modo pareja, A1 completo (U0–U8), A2 completo (U1–U8) y B1 completo (U1–U8). Contenido didáctico original; se recomienda revisión por hablante nativo antes de usarlo como referencia única. No sustituye conversación real ni certificación MCER.</p>
+            <p class="note-text small" id="versionText">Versión 0.8.0 · Funciona sin conexión después de la primera carga.</p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <button class="nav-btn nav-active" data-nav="home" aria-current="page">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Hoy</span>
+        </button>
+        <button class="nav-btn" data-nav="route">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="7" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="11" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>
+          <span>Ruta</span>
+        </button>
+        <button class="nav-btn" data-nav="couple">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Pareja</span>
+        </button>
+        <button class="nav-btn" data-nav="profile">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Perfil</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- LESSON OVERLAY -->
+  <div class="overlay" id="lessonOverlay" hidden aria-hidden="true">
+    <div class="overlay-sheet" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+      <div class="lesson-top">
+        <button class="icon-btn" id="lessonCloseBtn" aria-label="Cerrar lección">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="lesson-progress-wrap">
+          <p class="lesson-progress-label" id="lessonProgressLabel">1 / 10</p>
+          <div class="progress-line"><div class="progress-line-fill" id="lessonProgressFill" style="width:10%"></div></div>
+        </div>
+        <div class="lesson-hearts" id="lessonHearts" aria-label="Vidas de práctica">
+          <span aria-hidden="true">●●●</span>
+        </div>
+      </div>
+      <div class="lesson-body">
+        <p class="lesson-unit-kicker" id="lessonUnitKicker">A1 · Unidad 0</p>
+        <h2 class="lesson-title" id="lessonTitle">Arrivo</h2>
+        <div id="lessonContent" class="lesson-content"></div>
+      </div>
+      <div class="lesson-footer" id="lessonFooter">
+        <button class="btn btn-primary btn-full" id="lessonCheckBtn">Comprobar</button>
+      </div>
+      <div class="feedback-sheet" id="feedbackSheet" hidden aria-live="polite">
+        <div class="feedback-inner" id="feedbackInner">
+          <p class="feedback-title" id="feedbackTitle">Correcto</p>
+          <p class="feedback-text" id="feedbackText"></p>
+          <button class="btn btn-primary btn-full" id="feedbackNextBtn">Continuar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONBOARDING / PROFILE MODAL -->
+  <div class="overlay" id="setupOverlay" hidden aria-hidden="true">
+    <div class="overlay-sheet setup-sheet" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+      <div class="setup-body">
+        <p class="section-eyebrow">Bienvenidos</p>
+        <h2 class="setup-title" id="setupTitle">Empecemos con sus nombres</h2>
+        <p class="setup-lead">Passo a Passo es para ustedes dos. Cada uno tendrá su perfil y su progreso. También podrán practicar juntos en el mismo celular cuando quieran.</p>
+
+        <div class="setup-profiles">
+          <div class="setup-profile-card">
+            <p class="setup-profile-label">Persona A</p>
+            <label class="field-label" for="nameA">Nombre</label>
+            <input class="field-input" id="nameA" type="text" maxlength="20" placeholder="Tu nombre" autocomplete="name">
+            <label class="field-label" for="levelA">Nivel actual</label>
+            <select class="field-input" id="levelA">
+              <option value="A0">Empiezo desde cero</option>
+              <option value="A1" selected>A1 (básico)</option>
+              <option value="A2">A2 (básico alto)</option>
+              <option value="B1">B1 (intermedio)</option>
+            </select>
+          </div>
+          <div class="setup-profile-card">
+            <p class="setup-profile-label">Persona B</p>
+            <label class="field-label" for="nameB">Nombre</label>
+            <input class="field-input" id="nameB" type="text" maxlength="20" placeholder="Su nombre" autocomplete="off">
+            <label class="field-label" for="levelB">Nivel actual</label>
+            <select class="field-input" id="levelB">
+              <option value="A0">Empiezo desde cero</option>
+              <option value="A1">A1 (básico)</option>
+              <option value="A2" selected>A2 (básico alto)</option>
+              <option value="B1">B1 (intermedio)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setup-shared">
+          <label class="field-label" for="weeklyGoal">Meta semanal juntos (horas aproximadas)</label>
+          <select class="field-input" id="weeklyGoal">
+            <option value="2">2 horas</option>
+            <option value="4" selected>4 horas</option>
+            <option value="6">6 horas</option>
+            <option value="8">8 horas</option>
+          </select>
+        </div>
+
+        <p class="setup-note">Podrán cambiar estos datos después. El progreso se guarda solo en este dispositivo.</p>
+        <p class="setup-error" id="setupError" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary btn-full" id="setupSaveBtn">Guardar y empezar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC MODAL -->
+  <div class="overlay" id="modalOverlay" hidden aria-hidden="true">
+    <div class="overlay-sheet modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-body">
+        <div class="modal-head">
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <button class="icon-btn" id="modalCloseBtn" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="modalContent" class="modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
